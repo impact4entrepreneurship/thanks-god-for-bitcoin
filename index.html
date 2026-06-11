@@ -102,6 +102,33 @@
   }
   .chip span { color: var(--farbe-text-grau); font-weight: 500; }
 
+  /* ---------- Video-Bereich (YouTube) ---------- */
+  .video-bereich {
+    margin: 0 0 56px;
+  }
+  .video-rahmen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    overflow: hidden;
+    background: var(--farbe-dunkel);
+  }
+  .video-rahmen iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-bildunterschrift {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--farbe-text-grau);
+    text-align: center;
+  }
+
   /* ---------- Abschnitts-Überschrift ---------- */
   .abschnitt-titel {
     font-family: var(--schrift-serif);
@@ -282,6 +309,22 @@
     <div class="referent">
       <div class="chip">Michael Deck <span>· Unternehmer (Fensterbau), Geschäftsführer IVI</span></div>
       <div class="chip">Jahrgang 1961 <span>· Wirtschaftsinformatiker &amp; Kaufmann</span></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIDEO: Aufzeichnung des Workshops -->
+    <!-- ============================================================ -->
+    <div class="video-bereich">
+      <div class="video-rahmen">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/KsHvq6ZBKPY"
+          title="Thanks God for Bitcoin – Workshop mit Michael Deck"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-bildunterschrift">Aufzeichnung des Workshops „Thanks God for Bitcoin" mit Michael Deck</p>
     </div>
 
     <!-- ============================================================ -->
