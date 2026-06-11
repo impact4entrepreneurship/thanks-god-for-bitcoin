@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanks God for Bitcoin – Workshop</title>
+
+<!-- Schriften: Playfair Display (Serif, Überschriften) + Inter (Sans, Text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================================================================
+     DECK DESIGN – zentrale Stil-Variablen
+     =================================================================== */
+  :root {
+    --farbe-hintergrund: #F2ECE4;   /* warmes Creme/Beige */
+    --farbe-karte:       #FFFFFF;    /* weiße Karten */
+    --farbe-dunkel:      #26201B;    /* fast schwarzes Dunkelbraun */
+    --farbe-akzent:      #A07D52;    /* Karamell-Braun (Akzent) */
+    --farbe-text:        #26201B;    /* Haupttext */
+    --farbe-text-grau:   #6B6259;    /* gedämpftes Grau (Sekundärtext) */
+
+    --schrift-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --schrift-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --radius:       18px;
+    --schatten:     0 10px 30px rgba(38, 32, 27, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-text);
+    font-family: var(--schrift-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 40px;
+  }
+
+  .seite { max-width: 1100px; margin: 0 auto; }
+
+  /* ---------- Kleines Label oben ---------- */
+  .label {
+    font-family: var(--schrift-sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--farbe-text-grau);
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Überschrift mit senkrechtem braunem Balken ---------- */
+  .ueberschrift {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .ueberschrift::before {
+    content: "";
+    width: 6px;
+    align-self: stretch;
+    min-height: 56px;
+    background: var(--farbe-akzent);
+    border-radius: 3px;
+  }
+  .ueberschrift h1 {
+    font-family: var(--schrift-serif);
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1.05;
+    color: var(--farbe-dunkel);
+  }
+
+  /* ---------- Einleitung / Fließtext ---------- */
+  .intro {
+    font-size: 19px;
+    color: var(--farbe-text-grau);
+    max-width: 780px;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- Referent-Zeile ---------- */
+  .referent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 26px 0 56px;
+  }
+  .chip {
+    background: rgba(160, 125, 82, 0.12);
+    border: 1px solid rgba(160, 125, 82, 0.30);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--farbe-dunkel);
+  }
+  .chip span { color: var(--farbe-text-grau); font-weight: 500; }
+
+  /* ---------- Abschnitts-Überschrift ---------- */
+  .abschnitt-titel {
+    font-family: var(--schrift-serif);
+    font-weight: 700;
+    font-size: 30px;
+    color: var(--farbe-dunkel);
+    margin: 66px 0 12px;
+  }
+  .abschnitt-intro {
+    color: var(--farbe-text-grau);
+    font-size: 17px;
+    max-width: 780px;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Karten-Raster ---------- */
+  .karten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .karte {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 32px;
+  }
+  .karte.dunkel { background: var(--farbe-dunkel); color: #F2ECE4; }
+  .karte.dunkel .karte-text { color: #C9C0B5; }
+  .karte.dunkel h3 { color: #FFFFFF; }
+
+  .nummer {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--farbe-akzent);
+    color: #FFFFFF;
+    font-family: var(--schrift-serif);
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .karte h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--farbe-dunkel);
+    margin-bottom: 10px;
+  }
+  .karte h3.serif { font-family: var(--schrift-serif); font-size: 26px; }
+  .karte-text { color: var(--farbe-text-grau); font-size: 16px; }
+  .begriff {
+    font-family: var(--schrift-serif);
+    font-style: italic;
+    color: var(--farbe-akzent);
+    font-weight: 600;
+  }
+
+  /* ---------- Die 16 Kriterien (kompaktes Raster) ---------- */
+  .kriterien {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .kriterium {
+    background: var(--farbe-karte);
+    border-radius: 12px;
+    box-shadow: var(--schatten);
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .kriterium .k-nr {
+    font-family: var(--schrift-serif);
+    font-weight: 700;
+    font-size: 18px;
+    color: #FFFFFF;
+    background: var(--farbe-akzent);
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .kriterium .k-titel { font-weight: 700; color: var(--farbe-dunkel); font-size: 15px; }
+  .kriterium .k-text  { color: var(--farbe-text-grau); font-size: 13px; margin-top: 2px; }
+
+  /* ---------- Frage-und-Antwort-Block ---------- */
+  .faq {
+    background: var(--farbe-karte);
+    border-left: 6px solid var(--farbe-akzent);
+    border-radius: 12px;
+    box-shadow: var(--schatten);
+    padding: 26px 30px;
+    margin-bottom: 18px;
+  }
+  .faq .frage {
+    font-family: var(--schrift-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--farbe-dunkel);
+    margin-bottom: 8px;
+  }
+  .faq .antwort { color: var(--farbe-text-grau); font-size: 16px; }
+
+  /* ---------- Schluss-Zitat ---------- */
+  .zitat {
+    font-family: var(--schrift-serif);
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.4;
+    color: var(--farbe-akzent);
+    text-align: center;
+    max-width: 840px;
+    margin: 76px auto 0;
+  }
+
+  /* ---------- Buchtipps ---------- */
+  .buecher { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .buch {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 26px 30px;
+  }
+  .buch .pro  { color: #5C7A4A; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .buch .con  { color: #9A5B45; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .buch h4 { font-family: var(--schrift-serif); font-size: 22px; color: var(--farbe-dunkel); margin: 6px 0; }
+  .buch p  { color: var(--farbe-text-grau); font-size: 15px; }
+
+  /* ---------- Hinweis-Kasten ---------- */
+  .hinweis {
+    background: rgba(160, 125, 82, 0.10);
+    border: 1px dashed rgba(160, 125, 82, 0.45);
+    border-radius: 12px;
+    padding: 20px 26px;
+    font-size: 15px;
+    color: var(--farbe-text-grau);
+    margin-top: 30px;
+  }
+
+  /* ---------- Fußzeile / Quelle ---------- */
+  .quelle {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(38, 32, 27, 0.12);
+    font-size: 14px;
+    color: var(--farbe-text-grau);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="seite">
+
+    <!-- Kleines Label oben -->
+    <div class="label">Workshop · Glaube &amp; Wirtschaft</div>
+
+    <!-- Überschrift mit braunem Balken -->
+    <div class="ueberschrift">
+      <h1>Thanks God for Bitcoin</h1>
+    </div>
+
+    <p class="intro">
+      Ein Workshop über Bitcoin – nicht als Spekulation, sondern aus der Perspektive
+      kluger, gottgefälliger Verwalterschaft. Warum ein mittelständischer Unternehmer
+      Bitcoin in die Bilanz seiner GmbH aufgenommen hat und wie er die Technologie
+      einordnet.
+    </p>
+
+    <div class="referent">
+      <div class="chip">Michael Deck <span>· Unternehmer (Fensterbau), Geschäftsführer IVI</span></div>
+      <div class="chip">Jahrgang 1961 <span>· Wirtschaftsinformatiker &amp; Kaufmann</span></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: Ausgangspunkt -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Mein Ausgangspunkt: gute Verwalterschaft</h2>
+    <p class="abschnitt-intro">
+      „Ich führe mein Unternehmen zu Ehren Gottes." Die Perspektive ist die eines guten
+      Verwalters (Lukas 12): kein Kredit, keine entnommenen Gewinne, breit diversifiziert.
+      Als sich die Barrücklage nicht mehr sinnvoll investieren ließ und die Inflation
+      das Ersparte aufzehrte, fiel nach Prüfung aller Anlageklassen die Entscheidung für
+      Bitcoin – als Wertspeicher.
+    </p>
+
+    <div class="karten">
+      <div class="karte">
+        <div class="nummer">★</div>
+        <h3>Geprüft, nicht geraten</h3>
+        <p class="karte-text">
+          Gebet, biblische Prüfung, Gespräche mit Theologen – sogar ein jüdischer Rabbi
+          wurde gefragt. Sein Hinweis: <span class="begriff">Bitachon</span> (hebr.) –
+          Zuversicht, Vertrauen, Hoffnung.
+        </p>
+      </div>
+      <div class="karte">
+        <div class="nummer">☷</div>
+        <h3>Im Konsens entschieden</h3>
+        <p class="karte-text">
+          Alle wichtigen Entscheidungen fallen im Betrieb im Konsens (Soziokratie).
+          Auch die größte Hürde – die eigene Frau in der Buchhaltung – wurde so über
+          ein Jahr hinweg überzeugt.
+        </p>
+      </div>
+      <div class="karte dunkel">
+        <div class="nummer">⚖</div>
+        <h3>Kein Ratschlag</h3>
+        <p class="karte-text">
+          „Ich bin kein Vermögensberater." Keine Kaufempfehlung – jeder soll seine
+          eigene Entscheidung klug und weise treffen. Hier zählt allein die persönliche
+          Erfahrung.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: Was ist Bitcoin -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Was ist Bitcoin? Ein Protokoll</h2>
+    <p class="abschnitt-intro">
+      Bitcoin ist keine Währung, kein Geld, kein Asset und kein Spekulationsobjekt –
+      sondern ein <strong>Protokoll</strong>. So wie SMTP (E-Mail), TCP/IP (Internet) oder
+      HTTP (Web) gemeinsame Regeln sind, ist Bitcoin das „Money-Protokoll" für digitale
+      Kapitaltransfers der Zukunft.
+    </p>
+
+    <div class="karten">
+      <div class="karte">
+        <div class="nummer">1</div>
+        <h3>Das Doppelausgaben-Problem</h3>
+        <p class="karte-text">
+          Digitale Werte ließen sich bisher kopieren wie eine PDF. 2008/09 löste
+          Satoshi Nakamoto dieses jahrzehntealte Informatik-Problem – durch eine clevere
+          Kombination bekannter Kryptographie mit einer einzigen Neuerung.
+        </p>
+      </div>
+      <div class="karte">
+        <div class="nummer">2</div>
+        <h3>Der Netzwerkeffekt</h3>
+        <p class="karte-text">
+          Niemand würde heute TCP/IP neu erfinden – es ist Standard. Genauso setzt sich
+          bei Protokollen langfristig die „Nummer 1" durch. Ein Wechsel wäre schlicht
+          zu teuer.
+        </p>
+      </div>
+      <div class="karte">
+        <div class="nummer">3</div>
+        <h3>Investieren statt spekulieren</h3>
+        <p class="karte-text">
+          Früher konnte man nur in Geschäftsmodelle (Aktien) investieren. Heute kann man
+          erstmals in das Protokoll selbst investieren – als langfristiger Wertspeicher,
+          nicht als Wette.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: Wert und Preis -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Wert und Preis</h2>
+    <p class="abschnitt-intro">
+      Unser heutiges, schuldenbasiertes Geldsystem (keynesianisch) ist inflationär – und
+      aus christlicher Sicht problematisch. Dem gegenüber steht die
+      <span class="begriff">Österreichische Schule der Nationalökonomie</span>: Werte sind
+      <em>subjektiv</em>. Ein Glas Wasser ist zuhause fast nichts wert – in der Wüste
+      unbezahlbar. Den <em>Preis</em> bildet allein der freie Markt aus Angebot und Nachfrage.
+    </p>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: 16 Kriterien -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Die 16 Kriterien eines guten Wertspeichers</h2>
+    <p class="abschnitt-intro">
+      Statt zu fragen „Was steht hinter dem Preis?", lautet die Frage: <em>Welchen Nutzen
+      stiftet er?</em> Anhand dieser 16 persönlichen Kriterien fiel die Entscheidung –
+      jeder kann sie anders gewichten.
+    </p>
+
+    <div class="kriterien">
+      <div class="kriterium"><div class="k-nr">1</div><div><div class="k-titel">Keine Inflation</div><div class="k-text">Begrenzte Menge, nicht beliebig vermehrbar</div></div></div>
+      <div class="kriterium"><div class="k-nr">2</div><div><div class="k-titel">Unendlich teilbar</div><div class="k-text">Bis auf kleinste Bruchteile</div></div></div>
+      <div class="kriterium"><div class="k-nr">3</div><div><div class="k-titel">Liquide</div><div class="k-text">Noch am selben Tag wieder auf dem Konto</div></div></div>
+      <div class="kriterium"><div class="k-nr">4</div><div><div class="k-titel">Transportabel</div><div class="k-text">Nur der Schlüssel im Kopf genügt</div></div></div>
+      <div class="kriterium"><div class="k-nr">5</div><div><div class="k-titel">Verwendbar</div><div class="k-text">Weltweit, auch über Wechselstuben/ATMs</div></div></div>
+      <div class="kriterium"><div class="k-nr">6</div><div><div class="k-titel">Kein Cost of Carry</div><div class="k-text">Keine Wartungs- oder Verwaltungskosten</div></div></div>
+      <div class="kriterium"><div class="k-nr">7</div><div><div class="k-titel">Kein Zugriff Dritter</div><div class="k-text">Keine Bank kann das Konto „einfrieren"</div></div></div>
+      <div class="kriterium"><div class="k-nr">8</div><div><div class="k-titel">Keine Instanz kontrolliert</div><div class="k-text">„You are your own bank"</div></div></div>
+      <div class="kriterium"><div class="k-nr">9</div><div><div class="k-titel">Überall zugänglich</div><div class="k-text">Sogar per Satellit/Funk, ohne Internet</div></div></div>
+      <div class="kriterium"><div class="k-nr">10</div><div><div class="k-titel">Haltbar</div><div class="k-text">Verfällt nicht mit der Zeit</div></div></div>
+      <div class="kriterium"><div class="k-nr">11</div><div><div class="k-titel">Verifizierbar</div><div class="k-text">Das Netz bestätigt die Echtheit</div></div></div>
+      <div class="kriterium"><div class="k-nr">12</div><div><div class="k-titel">Unendliche Kapazität</div><div class="k-text">Alle Menschen können teilnehmen</div></div></div>
+      <div class="kriterium"><div class="k-nr">13</div><div><div class="k-titel">Gleiche Regeln für alle</div><div class="k-text">Proof of Work statt Mehrheit der Anteile</div></div></div>
+      <div class="kriterium"><div class="k-nr">14</div><div><div class="k-titel">Nicht fälschbar</div><div class="k-text">Unveränderliches Hauptbuch</div></div></div>
+      <div class="kriterium"><div class="k-nr">15</div><div><div class="k-titel">Final / nicht umkehrbar</div><div class="k-text">Einmal gesendet, bleibt gesendet</div></div></div>
+      <div class="kriterium"><div class="k-nr">16</div><div><div class="k-titel">Fungibel</div><div class="k-text">Ein Bitcoin gleicht jedem anderen</div></div></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: Praxis & Sicherheit -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Sicherheit &amp; Praxis</h2>
+
+    <div class="karten">
+      <div class="karte">
+        <div class="nummer">⌂</div>
+        <h3>Eigenverwahrung</h3>
+        <p class="karte-text">
+          Keine Fremdverwahrung. Größere Beträge gehören auf eine Cold-Wallet (z. B.
+          BitBox 02) – nie dauerhaft aufs Handy (Hot-Wallet). Wer den
+          <span class="begriff">Private Key</span> hat, hat das Vermögen.
+        </p>
+      </div>
+      <div class="karte">
+        <div class="nummer">⇄</div>
+        <h3>Wo kaufen?</h3>
+        <p class="karte-text">
+          Über regulierte Anbieter – im Workshop genannt: <strong>Coinfinity</strong>
+          (österreichische Firma, Graz), u. a. über die Volksbank Bayern Mitte.
+          Alles regulär mit Ausweis, Belegen und Steuer.
+        </p>
+      </div>
+      <div class="karte">
+        <div class="nummer">🔍</div>
+        <h3>Pseudonym, nicht anonym</h3>
+        <p class="karte-text">
+          Jede Transaktion ist öffentlich einsehbar (Blockchain), aber an die persönliche
+          Information kommt nur, wer den Schlüssel hat. Ein Hauptbuch, in dem nichts mehr
+          durchgestrichen werden kann.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: Energie -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Energie &amp; Ökologie</h2>
+    <p class="abschnitt-intro">
+      Ja, Bitcoin verbraucht Energie – die Frage ist: welche Form? Laut den genannten
+      Studien stammen rund 65 % aus erneuerbaren Quellen. Spannend sind die neuen
+      Geschäftsmodelle: überschüssiger Wind-/Wasserstrom, die Nutzung von sonst
+      abgefackeltem Methan bei der Ölförderung, oder die Abwärme der Miner als Fernwärme
+      (Beispiel Finnland).
+    </p>
+
+    <!-- ============================================================ -->
+    <!-- ABSCHNITT: Fragen -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Fragen, die bewegen</h2>
+
+    <div class="faq">
+      <p class="frage">Was ist mit den Menschen ohne Bankkonto?</p>
+      <p class="antwort">Rund 3 Milliarden Menschen kommen an kein Bankkonto. Bitcoin ist
+        auch für sie zugänglich – ein 5-Euro-Transfer nach Nigeria kostete nur Cent statt
+        zweistelliger Gebühren bei Western Union. Eine echte Chance, der Armut zu entkommen.</p>
+    </div>
+    <div class="faq">
+      <p class="frage">Und die Endzeit – „nicht mehr kaufen oder verkaufen" (Offenbarung)?</p>
+      <p class="antwort">Gerade hier liegt der Reiz: Wenn Banken oder Staaten den Zugang
+        sperren, bleibt das dezentrale Netzwerk handlungsfähig – niemand kann es zentral
+        abschalten. Genau deshalb wollen manche Staaten es nicht.</p>
+    </div>
+    <div class="faq">
+      <p class="frage">Was sind die echten Risiken?</p>
+      <p class="antwort">Zwei: den <strong>Private Key zu verlieren</strong> (dann ist das
+        Vermögen weg) und langfristig der <strong>Quantencomputer</strong>. Letzterer
+        müsste aber alle Knoten weltweit binnen 10 Minuten überwinden – „dann wäre auch
+        das ganze Internet tot".</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCHLUSS-ZITAT -->
+    <!-- ============================================================ -->
+    <p class="zitat">
+      „Ich bin ein freiheitsliebender Mensch – deswegen liebe ich Jesus so:
+      Zur Freiheit hat er uns befreit. Ich führe mein Unternehmen zu Ehren Gottes,
+      als guter Verwalter."
+    </p>
+
+    <!-- ============================================================ -->
+    <!-- BUCHTIPPS -->
+    <!-- ============================================================ -->
+    <h2 class="abschnitt-titel">Zwei Bücher – Pro &amp; Contra</h2>
+    <p class="abschnitt-intro">
+      Der Rat aus dem Workshop: Befürworter sollten das kritische Buch lesen –
+      und Kritiker das befürwortende. So überprüft man die eigene Position.
+    </p>
+
+    <div class="buecher">
+      <div class="buch">
+        <div class="pro">Für Bitcoin</div>
+        <h4>Bitcoin – Gelduntergang</h4>
+        <p>Das befürwortende Buch – empfohlen für Skeptiker.</p>
+      </div>
+      <div class="buch">
+        <div class="con">Gegen Bitcoin</div>
+        <h4>Die Goldene Zukunft</h4>
+        <p>Das kritische Buch – empfohlen für Befürworter.</p>
+      </div>
+    </div>
+
+    <div class="hinweis">
+      <strong>Wichtiger Hinweis:</strong> Diese Seite gibt die persönliche Sicht und
+      Erfahrung aus dem Workshop wieder. Sie ist <em>keine</em> Anlage-, Steuer- oder
+      Rechtsberatung und keine Kaufempfehlung. Jede finanzielle Entscheidung sollte
+      eigenverantwortlich und gut überlegt getroffen werden.
+    </div>
+
+    <!-- Quelle / Fußzeile -->
+    <div class="quelle">
+      Inhalt nach dem Workshop „Thanks God for Bitcoin" mit Michael Deck ·
+      Transkript der Audioaufnahme · Impact4Entrepreneurship gGmbH
+    </div>
+
+  </div>
+</body>
+</html>
